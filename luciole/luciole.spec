@@ -1,11 +1,8 @@
 %bcond check 1
 
-%global commit      7095f57e52a6322bd59ed3911127c1498da40d92
-%global commitdate  20261121.030414
-%global shortcommit %{sub %{commit} 1 7}
-
 Name:           luciole
-Version:        0.0.git.%{commitdate}.%{shortcommit}
+# renovate: datasource=github-releases depName=noctalia-dev/luciole
+Version:        1.0.0
 Release:        %autorelease
 ExcludeArch:    %{ix86}
 Summary:        A smooth, native Wayland file manager
@@ -19,7 +16,7 @@ Summary:        A smooth, native Wayland file manager
 License:        MIT AND HPND-sell-variant
 
 URL:            https://github.com/noctalia-dev/luciole
-Source:         %{url}/archive/%{commit}/luciole-%{commit}.tar.gz
+Source:         %{url}/archive/v%{version}/luciole-%{version}.tar.gz
 
 BuildRequires:  meson
 BuildRequires:  gcc
@@ -101,7 +98,7 @@ controls, with fast previews, tabs, split view and Miller columns.
 
 
 %prep
-%autosetup -n luciole-%{commit}
+%autosetup
 
 # Move bundled licenses to the top level to make inclusion in %%files easier.
 cp -p lib/assets/fonts/tabler-icons-license.txt LICENSE.tabler
@@ -111,7 +108,7 @@ cp -p lib/assets/fonts/tabler-icons-license.txt LICENSE.tabler
 %meson \
     -Dtests=%{?with_check:enabled}%{!?with_check:disabled} \
     -Dnative_optimizations=false \
-    -Dbuild_revision=%{shortcommit}
+    -Dbuild_revision=v%{version}
 
 
 %build
@@ -127,6 +124,7 @@ rm -r %{buildroot}%{_datadir}/licenses/luciole
 
 %check
 desktop-file-validate %{buildroot}%{_datadir}/applications/dev.noctalia.luciole.desktop
+desktop-file-validate %{buildroot}%{_datadir}/applications/dev.noctalia.luciole-chooser.desktop
 
 %if %{with check}
 # Skipped tests:
@@ -152,6 +150,7 @@ desktop-file-validate %{buildroot}%{_datadir}/applications/dev.noctalia.luciole.
 %doc README.md
 %{_bindir}/luciole
 %{_datadir}/applications/dev.noctalia.luciole.desktop
+%{_datadir}/applications/dev.noctalia.luciole-chooser.desktop
 %{_datadir}/icons/hicolor/scalable/apps/dev.noctalia.luciole.svg
 %{_datadir}/dbus-1/services/dev.noctalia.luciole.FileManager1.service
 %{_datadir}/dbus-1/services/org.freedesktop.impl.portal.desktop.luciole.service
