@@ -1,8 +1,8 @@
 %bcond check 1
 
 # renovate: datasource=github-commits depName=hasali19/niri branch=main
-%global commit      f11790f081dc58e6bcaa50d99714c3aee0bc7768
-%global commitdate  20261121.111810
+%global commit      bc4135c855092bf6221d784c0d65f5b589f63991
+%global commitdate  20261216.222028
 %global shortcommit %{sub %{commit} 1 7}
 
 Name:           niri
