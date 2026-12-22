@@ -2,7 +2,7 @@
 
 Name:           luciole
 # renovate: datasource=github-releases depName=noctalia-dev/luciole
-Version:        1.2.0
+Version:        1.3.0
 Release:        %autorelease
 ExcludeArch:    %{ix86}
 Summary:        A smooth, native Wayland file manager
